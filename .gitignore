@@ -1,0 +1,20 @@
+# compiled output (build with `make`)
+**/complete/SusStringFinder
+**/complete/SusStringFinder_debug
+
+# Python
+__pycache__/
+*.pyc
+
+# Java
+*.class
+out/
+
+# editor and OS junk
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# never commit secrets
+.env
