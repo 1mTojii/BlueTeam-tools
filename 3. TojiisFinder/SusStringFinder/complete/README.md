@@ -55,6 +55,10 @@ Example:
 ./SusStringFinder -r ./samples 
 ```
 
+## About the samples
+
+The files in `samples/` are made up test files full of the kind of strings the scanner looks for, fake URLs included. Nothing ever runs them. Windows Defender may flag them anyway, which is kind of the point.
+
 ## Sample output
 
 ```
