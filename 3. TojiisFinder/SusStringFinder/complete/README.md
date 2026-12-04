@@ -7,15 +7,15 @@ living-off-the-land attack patterns.
 ## How it works
 
 For every file, the whole thing gets read into memory and checked against
-a fixed list of rougly 28 signatures plain substrings like `eval(`,
+a fixed list of roughly 28 signatures, plain substrings like `eval(`,
 `base64_decode`, `Invoke-Expression`, `certutil -decode`, etc.
 Every hit gets reported with the byte offset, which
 signature matched, a severity level, and a short snippet of surrounding
 text so you can see the match in context.
 
-That's the entire technique.. read the file, slide through it looking for
+That's the entire technique: read the file, slide through it looking for
 known bad substrings. No parsing, no heuristics, no entropy analysis. Real
-tools like YARA or ClamAV do all of that on top which this tool is taken inspiration from. 
+tools like YARA or ClamAV do all of that on top, which is where this tool took its inspiration from. 
 This is the simplest possible version of these tools.
 
 **Important:** a match here is a _flag for a closer look_, not a verdict.
