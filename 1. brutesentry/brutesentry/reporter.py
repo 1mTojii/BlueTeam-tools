@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import sys
 from datetime import datetime
 
 from .detector import Alert
@@ -36,13 +37,30 @@ def _fmt_time(ts: float) -> str:
     return datetime.fromtimestamp(ts).strftime("%H:%M:%S")
 
 
+def _glyph(pretty: str, plain: str) -> str:
+    """
+    Returns the pretty character only if the output can actually write it.
+
+    On Windows, output that is piped or redirected to a file defaults to a
+    legacy encoding (cp1252) that has no arrow character, and print() would
+    crash with UnicodeEncodeError. Falling back to plain ASCII avoids that.
+    """
+    encoding = getattr(sys.stdout, "encoding", None) or "ascii"
+    try:
+        pretty.encode(encoding)
+    except (UnicodeEncodeError, LookupError):
+        return plain
+    return pretty
+
+
 def print_alert(alert: Alert) -> None:
     color = COLORS.get(alert.severity, "")
+    arrow = _glyph("\u2192", "->")
     print(
         f"{color}{BOLD}[{alert.severity}]{RESET} "
         f"{BOLD}{alert.ip}{RESET} flagged -- "
         f"{alert.failure_count} failed logins in "
-        f"{_fmt_time(alert.first_seen)}\u2192{_fmt_time(alert.last_seen)} "
+        f"{_fmt_time(alert.first_seen)}{arrow}{_fmt_time(alert.last_seen)} "
         f"({alert.attempts_per_second} attempts/sec, last user tried: '{alert.username}')"
     )
 

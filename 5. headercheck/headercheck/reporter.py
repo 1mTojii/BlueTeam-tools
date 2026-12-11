@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import sys
+
 from .checker import ScanResult
 from .rules import Severity
 
@@ -30,6 +32,22 @@ _SEVERITY_COLOR = {
 }
 
 
+def _glyph(pretty: str, plain: str) -> str:
+    """
+    Returns the pretty character only if the output can actually write it.
+
+    On Windows, output that is piped or redirected to a file defaults to a
+    legacy encoding (cp1252) that has no tick character, and print() would
+    crash with UnicodeEncodeError. Falling back to plain ASCII avoids that.
+    """
+    encoding = getattr(sys.stdout, "encoding", None) or "ascii"
+    try:
+        pretty.encode(encoding)
+    except (UnicodeEncodeError, LookupError):
+        return plain
+    return pretty
+
+
 def print_banner() -> None:
     print(f"{BOLD}{CYAN}{BANNER}{RESET}")
 
@@ -45,9 +63,10 @@ def print_result(result: ScanResult) -> None:
 
     if result.present_headers:
         print(f"{BOLD}{GREEN}Present security headers:{RESET}")
+        tick = _glyph("\u2713", "+")
         for name, value in result.present_headers.items():
             display_value = value if len(value) <= 70 else value[:67] + "..."
-            print(f"  {GREEN}\u2713{RESET} {name}: {DIM}{display_value}{RESET}")
+            print(f"  {GREEN}{tick}{RESET} {name}: {DIM}{display_value}{RESET}")
         print()
 
     if result.missing:
