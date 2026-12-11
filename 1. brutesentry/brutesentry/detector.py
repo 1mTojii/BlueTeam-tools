@@ -53,7 +53,7 @@ def _severity(failure_count: int, threshold: int, attempts_per_second: float) ->
         return "HIGH"
     if overshoot_ratio >= 1.5:
         return "MEDIUM"
-    return "LOW OR CLOSE TO NON"
+    return "LOW"
 
 
 class BruteForceDetector:

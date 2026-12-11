@@ -51,10 +51,25 @@ def test_does_not_alert_twice_for_same_streak():
     assert second is None  # already flagged, don't spam
 
 
+def test_severity_labels_match_what_the_reporter_knows():
+    # The reporter colors and counts alerts by these exact labels, so a
+    # label it doesn't know would silently drop out of the summary.
+    from brutesentry.reporter import COLORS
+
+    d = BruteForceDetector(threshold=5, window_seconds=60)
+    alert = None
+    for i in range(5):
+        alert = d.feed_event("1.2.3.4", "admin", timestamp=i * 10, success=False)
+    assert alert is not None
+    assert alert.severity == "LOW"
+    assert alert.severity in COLORS
+
+
 if __name__ == "__main__":
     test_flags_ip_after_threshold()
     test_does_not_flag_below_threshold()
     test_success_resets_streak()
     test_window_expiry_prevents_stale_flagging()
     test_does_not_alert_twice_for_same_streak()
+    test_severity_labels_match_what_the_reporter_knows()
     print("All tests passed.")
