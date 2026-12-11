@@ -1,0 +1,27 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  python-tools:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: BruteSentry tests
+        working-directory: "1. brutesentry"
+        run: |
+          python tests/test_detector.py
+          python tests/test_reporter.py
+
+      - name: headercheck tests
+        working-directory: "5. headercheck"
+        run: |
+          python tests/test_checker.py
+          python tests/test_reporter.py
