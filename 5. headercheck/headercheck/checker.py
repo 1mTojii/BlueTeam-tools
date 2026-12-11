@@ -46,19 +46,25 @@ class ScanResult:
     error: str | None = None
 
 
-def _make_request(url: str, timeout: float) -> urllib.request.Request:
+def _make_request(url: str) -> urllib.request.Request:
     return urllib.request.Request(url, headers={"User-Agent": "headercheck/1.0"})
+
+
+def _tls_context(verify_tls: bool) -> ssl.SSLContext | None:
+    """Returns None for normal verification, or a context that skips it."""
+    if verify_tls:
+        return None
+    ctx = ssl.create_default_context()
+    ctx.check_hostname = False
+    ctx.verify_mode = ssl.CERT_NONE
+    return ctx
 
 
 def _fetch_headers(url: str, timeout: float, verify_tls: bool) -> tuple[int, dict]:
     """Returns (status_code, headers_dict). Raises on network failure."""
-    ctx = None
-    if not verify_tls:
-        ctx = ssl.create_default_context()
-        ctx.check_hostname = False
-        ctx.verify_mode = ssl.CERT_NONE
+    ctx = _tls_context(verify_tls)
 
-    req = _make_request(url, timeout)
+    req = _make_request(url)
     with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
         headers = {k: v for k, v in resp.getheaders()}
         return resp.status, headers
@@ -101,16 +107,12 @@ def check_headers(headers: dict) -> tuple[dict, list[MissingHeaderFinding], list
 def check_sensitive_paths(base_url: str, timeout: float, verify_tls: bool) -> list[ExposedPathFinding]:
     """Probes a short list of commonly-exposed sensitive paths."""
     findings = []
-    ctx = None
-    if not verify_tls:
-        ctx = ssl.create_default_context()
-        ctx.check_hostname = False
-        ctx.verify_mode = ssl.CERT_NONE
+    ctx = _tls_context(verify_tls)
 
     for path in SENSITIVE_PATHS:
         full_url = urljoin(base_url, path)
         try:
-            req = _make_request(full_url, timeout)
+            req = _make_request(full_url)
             with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
                 if resp.status == 200:
                     findings.append(ExposedPathFinding(path=path, status_code=resp.status))
