@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" width="100%" alt="BlueTeam-tools - log analysis, malware triage, header audits" />
+  <img src="assets/banner.svg" width="100%" alt="BlueTeam-tools, log analysis, malware triage, header audits" />
 </p>
 
 <p align="center">
@@ -16,9 +16,9 @@ My defensive toolkit. I build these to understand how attacks get spotted: what 
 | # | Tool | What it does | Language | Tests |
 |---|---|---|---|---|
 | 1 | [BruteSentry](1.%20brutesentry) | Reads an auth log, flags IPs that hammer logins inside a sliding time window, scores severity, exports to JSON/CSV and can fire a webhook. No external dependencies. | Python | yes |
-| 2 | [PortScanner (trashnmap)](2.%20PortScanner%20-%20trashnmap) | A very basic TCP connect scanner. Use Nmap for real work; this one is for learning how scanning works. | Java | no |
+| 2 | [PortScanner (trashnmap)](2.%20PortScanner%20-%20trashnmap) | A very basic TCP connect scanner. Use Nmap for real work. This one is for learning how scanning works. | Java | no |
 | 3 | [SusStringFinder](3.%20TojiisFinder/SusStringFinder/complete) | Scans files and folders for strings common in malware and obfuscated scripts. A triage tool, not a verdict. | C | sample files |
-| 4 | [Tojii's RuleBook](4.%20Tojiis%20RuleBook) | My vulnerability rulebook from CTFs and pentesting: SQLi, XSS, LFI, IDOR, weak auth, misconfiguration and more, each with a severity rating. | Markdown | - |
+| 4 | [Tojii's RuleBook](4.%20Tojiis%20RuleBook) | My vulnerability rulebook from CTFs and pentesting: SQLi, XSS, LFI, IDOR, weak auth, misconfiguration and more, each with a severity rating. | Markdown | n/a |
 | 5 | [headercheck](5.%20headercheck) | Checks a site's HTTP security headers, banners that leak versions, and a short list of commonly exposed paths. | Python | yes |
 
 Each tool has its own README with setup, usage and sample output.
