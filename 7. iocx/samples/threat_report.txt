@@ -1,0 +1,36 @@
+FAKE THREAT REPORT FOR TESTING iocx
+Everything below is made up. The IPs come from the documentation ranges,
+the domains end in .example (reserved, never real) and the hashes are
+hashes of the words "iocx-demo". None of it points at anything.
+
+Summary
+=======
+On 12 December our SOC saw a phishing wave delivering a loader we are calling
+GLASSWORM. Emails came from billing[@]invoice-portal[.]example with an
+attachment named invoice_8812.pdf.exe. When opened, the loader reaches out to
+hxxps://cdn-sync[.]example/gate.php?id=7 and then pulls a second stage from
+hxxp://198.51.100[.]77:8080/stage2.bin
+
+The second stage beacons every 60 seconds to update-check(.)example and to
+203.0.113.45. It also tries 192.0.2[.]200 as a fallback.
+
+Initial access used CVE-2024-3400 on an exposed firewall. We also saw an
+attempt at cve-2021-44228 against an internal Java app.
+
+Internal hosts that got hit: 10.20.30.40 and 192.168.1.15. Our DNS server is
+172.16.0.53. (These are ours, not the attacker's.)
+
+Indicators
+==========
+loader.exe   SHA256  d2236e9a9a0e776a399f41541c7ad738a40725858c6b682fff7cd5bfdc95e84d
+stage2.bin   SHA256  973693f8effa6f2a149720848068e9042cfaac3f7a80c43e570a0f3f327d834f
+config.dat   MD5     9ee9e63896c64551a155d43757ac65ee
+dropper.ps1  SHA1    d3b02db221076a2120b1fb9cc0c53ccaaceeb397
+
+The loader checks connectivity with www.microsoft.com and login.microsoftonline.com
+before doing anything, so those show up in the traffic too but are not malicious.
+
+Same domain mentioned twice to check dedup: cdn-sync[.]example
+Not an IP: version 999.1.2.3 of the agent.
+
+Contact the SOC at soc-team@defender.example with questions.

@@ -25,3 +25,15 @@ jobs:
         run: |
           python tests/test_checker.py
           python tests/test_reporter.py
+
+      - name: weblogwatch tests
+        working-directory: "6. weblogwatch"
+        run: python tests/test_detector.py
+
+      - name: iocx tests
+        working-directory: "7. iocx"
+        run: python tests/test_extractor.py
+
+      - name: persistcheck tests
+        working-directory: "8. persistcheck"
+        run: python tests/test_checks.py

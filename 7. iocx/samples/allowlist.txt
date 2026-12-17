@@ -1,0 +1,5 @@
+# Domains iocx should never report. Subdomains are covered too, so
+# microsoft.com also hides www.microsoft.com.
+microsoft.com
+microsoftonline.com
+defender.example   # our own SOC

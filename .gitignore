@@ -3,6 +3,7 @@
 **/complete/SusStringFinder_debug
 
 # Python
+**/demo_root/
 __pycache__/
 *.pyc
 
